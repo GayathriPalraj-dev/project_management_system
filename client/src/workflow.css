@@ -1,0 +1,42 @@
+.project-admin {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.project-admin label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.project-admin select,
+.table-wrap select,
+.detail-line select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 9px;
+  font: inherit;
+}
+
+.project-admin select[multiple] {
+  min-height: 130px;
+}
+
+.task-create,
+.project-tasks {
+  margin-top: 20px;
+}
+
+.project-tasks {
+  overflow-x: auto;
+}
+
+.task-create .muted {
+  margin-left: 10px;
+}

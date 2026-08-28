@@ -1,0 +1,32 @@
+.logout-button {
+  background: transparent;
+  color: #d9e5df;
+  padding: 7px;
+  font-size: 11px;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.logout-button svg {
+  width: 18px;
+}
+
+.mobile-logout {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-logout {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: transparent;
+    color: #b9c8c1;
+    padding: 7px 16px;
+    font-size: 10px;
+  }
+
+  .mobile-logout svg {
+    width: 19px;
+  }
+}
