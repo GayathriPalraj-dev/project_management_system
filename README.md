@@ -54,7 +54,7 @@ List endpoints accept `search`, `status`, `priority`, `assignee`, `from`, `to`, 
 
 ## Deployment
 
-One-service deployment (Render/Railway): provision MongoDB Atlas, set the environment variables from `.env.example`, use `npm install && npm run build` as build command and `npm start` as start command. Set `NODE_ENV=production`; Express serves `client/dist`. The health check is `/api/health`.
+One-service deployment (Render/Railway): provision MongoDB Atlas and deploy using the included `render.yaml` Blueprint, or set `npm install && npm run build` as the build command and `npm start` as the start command manually. Set `MONGODB_URI` to the Atlas connection string and `CLIENT_URL` to the final public service origin. `NODE_ENV=production` makes Express serve `client/dist`; the health check is `/api/health`.
 
 Split deployment (Vercel/Netlify + Render/Railway): deploy `client/` with `VITE_API_URL` set to the public API URL, deploy the root backend separately, and set `CLIENT_URL` to the frontend origin. Allow the deployment service's IP range in Atlas.
 

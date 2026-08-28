@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: opsflow-operations-management
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false

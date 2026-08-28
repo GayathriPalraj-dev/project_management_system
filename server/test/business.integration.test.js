@@ -48,6 +48,8 @@ test('complete Admin, Manager, and Employee business workflow', async () => {
 
   let response = await request(`/api/auth/users/${manager.user.id}/role`, { token: admin.token, method: 'PATCH', body: { role: 'MANAGER' } });
   assert.equal(response.status, 200, 'Admin promotes Manager');
+  response = await request(`/api/auth/users/${admin.user.id}/role`, { token: admin.token, method: 'PATCH', body: { role: 'EMPLOYEE' } });
+  assert.equal(response.status, 400, 'Admin cannot accidentally remove own Admin role');
 
   response = await request('/api/projects', {
     token: admin.token,
