@@ -2,12 +2,24 @@
 
 OpsFlow is a production-oriented MERN application for managing projects, tasks, progress, team workload, comments, and audit history. It uses a client-server architecture: React consumes versioned REST-style Express APIs; Express owns authorization and business rules; MongoDB stores operational data.
 
+## Live application
+
+- **Application:** [https://opsflow-operations-management.onrender.com](https://opsflow-operations-management.onrender.com)
+- **API:** [https://opsflow-operations-management.onrender.com/api](https://opsflow-operations-management.onrender.com/api)
+- **Health check:** [https://opsflow-operations-management.onrender.com/api/health](https://opsflow-operations-management.onrender.com/api/health)
+- **Repository:** [https://github.com/GayathriPalraj-dev/project_management_system](https://github.com/GayathriPalraj-dev/project_management_system)
+
+The application is deployed as one Render web service: Express serves the compiled React application and the REST API, while MongoDB Atlas provides the production database.
+
 ## Features
 
 - Registration/login with bcrypt password hashing and signed JWTs. The first registered account is the bootstrap admin; later registrations are employees.
 - Backend RBAC for Admin, Manager, and Employee roles.
+- Admin user/role management with self-demotion and last-Admin safeguards.
 - Projects with membership, lifecycle dates, status, and calculated progress.
-- Tasks with priority, controlled workflow, assignee, due date, comments, overdue flags, and audit trails.
+- Dedicated project status controls for Planning, Active, On Hold, and Completed.
+- Tasks with priority, controlled workflow, assignment/reassignment, due date, comments, overdue flags, and audit trails.
+- Dedicated task-creation workflow restricted to active project Employees.
 - Live dashboard metrics, workload, and progress generated through MongoDB aggregation—not hardcoded data.
 - Backend search, filters, sorting, date ranges, pagination, compound indexes, validation, and consistent errors.
 - Responsive UI with loading, empty, error, validation, and confirmation states.
@@ -18,7 +30,7 @@ OpsFlow is a production-oriented MERN application for managing projects, tasks, 
 2. Copy `.env.example` to `.env` and replace `JWT_SECRET` with a long random value.
 3. Run `npm install` from the repository root.
 4. Run `npm run dev`; open `http://localhost:5173`.
-5. Register the first account (it becomes Admin), create other accounts, and promote users through `PATCH /api/auth/users/:id/role`.
+5. Register the first account (it becomes Admin), create other accounts, and manage their roles from the Admin **Users** screen.
 
 Run `npm test` for backend business-rule and authorization tests. Run `npm run build` for a production frontend build.
 
@@ -31,7 +43,15 @@ Run `npm test` for backend business-rule and authorization tests. Run `npm run b
 - **Task**: project and assignee references, status, priority, due date, embedded comments; text and compound query indexes.
 - **Audit**: actor, action, entity/project references, changed field, previous/new values, timestamp.
 
-Important rules are server-side: employees only update their assigned task status; assignments must target project members; normal transitions follow `TODO → IN_PROGRESS → REVIEW → COMPLETED`; unauthorized project/task reads are rejected; meaningful creates, edits, transitions, and comments create audits.
+Important rules are server-side: employees only update their assigned task status; assignments must target active Employees who belong to the project; normal transitions follow `TODO → IN_PROGRESS → REVIEW → COMPLETED`; unauthorized project/task reads are rejected; previous assignees lose update access after reassignment; meaningful creates, edits, transitions, reassignments, and comments create audits.
+
+## Role workflow
+
+- **Admin:** manages roles, projects, Managers, project membership, tasks, status, and system-wide access.
+- **Manager:** manages assigned projects, team membership, project status, task creation, priority, and reassignment.
+- **Employee:** views assigned projects/tasks, moves their own work through valid status transitions, and adds comments.
+
+Tasks normally move through `TODO → IN_PROGRESS → REVIEW → COMPLETED`. Invalid jumps are rejected by the backend; Admin may perform an explicit override.
 
 ## API
 
@@ -58,14 +78,17 @@ One-service deployment (Render/Railway): provision MongoDB Atlas and deploy usin
 
 Split deployment (Vercel/Netlify + Render/Railway): deploy `client/` with `VITE_API_URL` set to the public API URL, deploy the root backend separately, and set `CLIENT_URL` to the frontend origin. Allow the deployment service's IP range in Atlas.
 
-Repository creation and public deployment require access to the owner's GitHub/hosting/MongoDB accounts. Never commit `.env`; only `.env.example` belongs in source control. After deployment, record:
+Production uses the included `render.yaml`, MongoDB Atlas, automatically generated `JWT_SECRET`, and protected Render environment variables. Never commit `.env`, database passwords, JWT secrets, or complete connection strings; only `.env.example` belongs in source control.
 
-- Live application URL: _pending hosting account connection_
-- Backend/API URL: _pending hosting account connection_
-- GitHub repository: _pending GitHub account connection_
+Verified production URLs:
+
+- Live application: `https://opsflow-operations-management.onrender.com`
+- Backend/API: `https://opsflow-operations-management.onrender.com/api`
+- GitHub repository: `https://github.com/GayathriPalraj-dev/project_management_system`
 
 ## Key decisions and limitations
 
 - JWTs are stored in local storage for a simple stateless API; a same-origin production deployment can be hardened further with short-lived access tokens in secure, HttpOnly cookies plus refresh-token rotation.
 - Audit writes and entity writes are separate operations. A replica-set deployment should wrap them in MongoDB transactions when strict atomic audit guarantees are required.
-- Tests cover the highest-risk domain rules and role middleware without requiring a database. A mature deployment should add MongoDB integration tests and browser end-to-end tests in CI.
+- Automated coverage includes unit tests for authentication, authorization, membership, and status rules plus an isolated MongoDB integration workflow covering Admin, Manager, Employees, an outsider, reassignment, comments, dashboard data, and audit history. Browser end-to-end tests and CI automation remain future improvements.
+- The free Render service can spin down during inactivity, so its first request after a quiet period may take approximately 50 seconds.
