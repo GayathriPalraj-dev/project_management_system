@@ -57,18 +57,18 @@ Tasks normally move through `TODO → IN_PROGRESS → REVIEW → COMPLETED`. Inv
 
 All protected requests use `Authorization: Bearer <token>`.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register`, `/api/auth/login` | Identity |
-| GET | `/api/auth/me`, `/api/auth/users` | Session and directory |
-| PATCH | `/api/auth/users/:id/role` | Admin role management |
-| GET/POST | `/api/projects` | Filtered project list / create |
-| GET/PATCH | `/api/projects/:id` | Project, progress, activity / edit |
-| GET/POST | `/api/tasks` | Filtered task list / create |
-| GET/PATCH | `/api/tasks/:id` | Task, comments, activity / controlled edit |
-| POST | `/api/tasks/:id/comments` | Add comment |
-| GET | `/api/dashboard` | Role-scoped metrics and aggregations |
-| GET | `/api/health` | Health check |
+| Method    | Endpoint                                | Purpose                                    |
+| --------- | --------------------------------------- | ------------------------------------------ |
+| POST      | `/api/auth/register`, `/api/auth/login` | Identity                                   |
+| GET       | `/api/auth/me`, `/api/auth/users`       | Session and directory                      |
+| PATCH     | `/api/auth/users/:id/role`              | Admin role management                      |
+| GET/POST  | `/api/projects`                         | Filtered project list / create             |
+| GET/PATCH | `/api/projects/:id`                     | Project, progress, activity / edit         |
+| GET/POST  | `/api/tasks`                            | Filtered task list / create                |
+| GET/PATCH | `/api/tasks/:id`                        | Task, comments, activity / controlled edit |
+| POST      | `/api/tasks/:id/comments`               | Add comment                                |
+| GET       | `/api/dashboard`                        | Role-scoped metrics and aggregations       |
+| GET       | `/api/health`                           | Health check                               |
 
 List endpoints accept `search`, `status`, `priority`, `assignee`, `from`, `to`, `sort`, `page`, and `limit` where applicable. Tasks also accept `project` and `overdue=true`.
 
